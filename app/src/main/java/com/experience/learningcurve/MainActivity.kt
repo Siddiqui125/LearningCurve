@@ -4,44 +4,32 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.experience.learningcurve.data.repository.PokemonRepositoryImpl
 import com.experience.learningcurve.ui.theme.LearningCurveTheme
+import com.experience.learningcurve.domain.usecase.GetPokemonUseCase
+import com.experience.learningcurve.ui.navigation.AppNavHost
+import com.experience.learningcurve.ui.pokemon.detail.PokemonDetailViewModel
+import com.experience.learningcurve.ui.pokemon.list.PokemonListViewModel
+import kotlin.getValue
 
 class MainActivity : ComponentActivity() {
+    private val repository by lazy {
+        PokemonRepositoryImpl()
+    }
+    private val getPokemonUseCase by lazy { GetPokemonUseCase(repository) }
+    private val listViewModel by lazy { PokemonListViewModel(repository) }
+    private val detailViewModel by lazy { PokemonDetailViewModel(getPokemonUseCase) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             LearningCurveTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                AppNavHost(
+                    listViewModel = listViewModel,
+                    detailViewModel = detailViewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LearningCurveTheme {
-        Greeting("Android")
     }
 }
