@@ -15,7 +15,7 @@ class PokemonListViewModel(private val repository: PokemonRepository) : ViewMode
 
 
     private var currentOffset = 0
-    private val PAGE_SIZE = 0
+    private val PAGE_SIZE = 20
     private var allItems = mutableListOf<PokemonListItem>()
 
     fun loadInitial() {

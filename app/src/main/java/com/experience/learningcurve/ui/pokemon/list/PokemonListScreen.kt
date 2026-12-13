@@ -166,8 +166,7 @@ fun PokemonListItemCard(pokemon: PokemonListItem, onClick: () -> Unit) {
                         onClick = { /* Handle click */ },
                         label = {
                             Text(
-                                text = type.apiName.replaceFirstChar {
-                                    if (it.isLowerCase()) it.titlecase(LocalLocale.current.platformLocale) else it.toString()
+                                text = type.apiName.replaceFirstChar { it -> it.titlecase(LocalLocale.current.platformLocale) }
                                 },
                                 color = Color.White
                             )

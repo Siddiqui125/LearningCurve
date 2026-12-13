@@ -47,7 +47,7 @@ fun LoadingScreen() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Loading..", fontSize = 24.sp)
+        Text(text = "Loading...", fontSize = 24.sp)
     }
 }
 

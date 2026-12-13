@@ -10,7 +10,7 @@ import com.experience.learningcurve.domain.usecase.GetPokemonUseCase
 import com.experience.learningcurve.ui.navigation.AppNavHost
 import com.experience.learningcurve.ui.pokemon.detail.PokemonDetailViewModel
 import com.experience.learningcurve.ui.pokemon.list.PokemonListViewModel
-import kotlin.getValue
+
 
 class MainActivity : ComponentActivity() {
     private val repository by lazy {
